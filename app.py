@@ -152,13 +152,16 @@ with tab1:
     st.subheader("Chart 1: Preference counts")
     preference_counts = filtered_df["Shopping_Preference"].value_counts()
     fig1, ax1 = plt.subplots(figsize=(4.2, 2.8))
-    preference_counts.plot(kind="bar", ax=ax1, color=["#4C78A8", "#F58518", "#54A24B"])
-    ax1.set_title("Shopping Preference Count")
-    ax1.set_xlabel("")
-    ax1.set_ylabel("Count")
-    for container in ax1.containers:
-        ax1.bar_label(container)
-    ax1.tick_params(axis="both", labelsize=8)
+    ax1.pie(
+        preference_counts.values,
+        labels=preference_counts.index,
+        autopct="%1.1f%%",
+        startangle=90,
+        colors=["#4C78A8", "#F58518", "#54A24B"],
+        textprops={"fontsize": 8},
+    )
+    ax1.set_title("Shopping Preference Share")
+    ax1.axis("equal")
     st.write("Total records:", int(preference_counts.sum()))
     st.pyplot(fig1, use_container_width=True)
 
